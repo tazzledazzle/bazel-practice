@@ -1,0 +1,76 @@
+load("@io_bazel_rules_go//proto:def.bzl", "go_proto_library")
+load("@protobuf//bazel:cc_proto_library.bzl", "cc_proto_library")
+load("@protobuf//bazel:proto_library.bzl", "proto_library")
+load("@protobuf//bazel:py_proto_library.bzl", "py_proto_library")
+
+package(default_visibility = ["//visibility:public"])
+
+proto_library(
+    name = "frame_proto",
+    srcs = ["frame.proto"],
+)
+
+proto_library(
+    name = "detection_proto",
+    srcs = ["detection.proto"],
+    deps = [":frame_proto"],
+)
+
+proto_library(
+    name = "detector_proto",
+    srcs = ["detector.proto"],
+    deps = [
+        ":detection_proto",
+        ":frame_proto",
+    ],
+)
+
+# ---- C++ ----
+cc_proto_library(
+    name = "frame_cc_proto",
+    deps = [":frame_proto"],
+)
+
+cc_proto_library(
+    name = "detection_cc_proto",
+    deps = [":detection_proto"],
+)
+
+# ---- Python ----
+py_proto_library(
+    name = "frame_py_proto",
+    deps = [":frame_proto"],
+)
+
+py_proto_library(
+    name = "detection_py_proto",
+    deps = [":detection_proto"],
+)
+
+# ---- Go (messages + gRPC stubs) ----
+go_proto_library(
+    name = "frame_go_proto",
+    importpath = "perception-mono/proto/framepb",
+    proto = ":frame_proto",
+)
+
+go_proto_library(
+    name = "detection_go_proto",
+    importpath = "perception-mono/proto/detectionpb",
+    proto = ":detection_proto",
+    deps = [":frame_go_proto"],
+)
+
+go_proto_library(
+    name = "detector_go_proto",
+    compilers = [
+        "@io_bazel_rules_go//proto:go_proto",
+        "@io_bazel_rules_go//proto:go_grpc_v2",
+    ],
+    importpath = "perception-mono/proto/detectorpb",
+    proto = ":detector_proto",
+    deps = [
+        ":detection_go_proto",
+        ":frame_go_proto",
+    ],
+)

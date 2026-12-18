@@ -1,0 +1,32 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library", "go_test")
+
+go_library(
+    name = "detector_lib",
+    srcs = [
+        "cluster.go",
+        "main.go",
+    ],
+    importpath = "perception-mono/services/detector",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//proto:detection_go_proto",
+        "//proto:detector_go_proto",
+        "//proto:frame_go_proto",
+        "@org_golang_google_grpc//:grpc",
+        "@org_golang_google_grpc//codes",
+        "@org_golang_google_grpc//status",
+    ],
+)
+
+go_binary(
+    name = "detector",
+    embed = [":detector_lib"],
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "detector_test",
+    srcs = ["cluster_test.go"],
+    embed = [":detector_lib"],
+    deps = ["//proto:frame_go_proto"],
+)

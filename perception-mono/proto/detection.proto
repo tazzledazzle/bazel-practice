@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package perception;
+
+import "proto/frame.proto";
+
+option go_package = "perception-mono/proto/detectionpb";
+
+message Detection {
+  uint32 id = 1;
+  Point center = 2;
+  Point extent = 3;  // full size along x/y/z (stored in Point for brevity)
+  uint32 point_count = 4;
+}
+
+message DetectionList {
+  string frame_id = 1;
+  repeated Detection detections = 2;
+}

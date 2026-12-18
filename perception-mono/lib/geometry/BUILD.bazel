@@ -1,0 +1,18 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "geometry",
+    srcs = ["geometry.cc"],
+    hdrs = ["geometry.h"],
+)
+
+cc_test(
+    name = "geometry_test",
+    srcs = ["geometry_test.cc"],
+    deps = [
+        ":geometry",
+        "@googletest//:gtest_main",
+    ],
+)

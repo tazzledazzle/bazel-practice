@@ -1,0 +1,17 @@
+load("@rules_cc/cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+
+
+cc_library(
+    name = "filter_lib",
+    srcs = glob(["lib/filter/**.cc"]),
+    hdrs = glob(["lib/filter/**.h"]),
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "geometry_lib",
+    srcs = glob(["lib/geometry/**.cc"]),
+    hdrs = glob(["lib/geometry/**.h"]),
+    visibility = ["//visibility:public"],
+)
+

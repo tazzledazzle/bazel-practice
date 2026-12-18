@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package perception;
+
+option go_package = "perception-mono/proto/framepb";
+
+message Point {
+  float x = 1;
+  float y = 2;
+  float z = 3;
+  float intensity = 4;
+}
+
+// One lidar sweep.
+message Frame {
+  string frame_id = 1;
+  int64 timestamp_ns = 2;
+  repeated Point points = 3;
+}

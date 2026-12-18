@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package perception;
+
+import "proto/detection.proto";
+import "proto/frame.proto";
+
+option go_package = "perception-mono/proto/detectorpb";
+
+service Detector {
+  rpc Detect(Frame) returns (DetectionList);
+}

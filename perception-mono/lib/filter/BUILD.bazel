@@ -1,0 +1,30 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "filter",
+    srcs = ["filter.cc"],
+    hdrs = ["filter.h"],
+    deps = ["//lib/geometry"],
+)
+
+cc_test(
+    name = "filter_test",
+    srcs = ["filter_test.cc"],
+    deps = [
+        ":filter",
+        "@googletest//:gtest_main",
+    ],
+)
+
+cc_binary(
+    name = "filter_main",
+    srcs = ["filter_main.cc"],
+    data = ["//data:frames"],
+    deps = [
+        ":filter",
+        "//proto:frame_cc_proto",
+        "@protobuf//:protobuf",
+    ],
+)

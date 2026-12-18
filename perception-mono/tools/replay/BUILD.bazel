@@ -1,0 +1,33 @@
+load("@pypi//:requirements.bzl", "requirement")
+load("@rules_python//python:py_binary.bzl", "py_binary")
+load("@rules_python//python:py_library.bzl", "py_library")
+load("@rules_python//python:py_test.bzl", "py_test")
+
+package(default_visibility = ["//visibility:public"])
+
+py_library(
+    name = "replay_lib",
+    srcs = ["replay.py"],
+    imports = ["../.."],
+    deps = [
+        "//proto:detection_py_proto",
+        "//proto:frame_py_proto",
+        requirement("grpcio"),
+        requirement("protobuf"),
+    ],
+)
+
+py_binary(
+    name = "replay",
+    srcs = ["replay.py"],
+    main = "replay.py",
+    data = ["//data:frames"],
+    deps = [":replay_lib"],
+)
+
+py_test(
+    name = "replay_test",
+    srcs = ["replay_test.py"],
+    data = ["//data:frames"],
+    deps = [":replay_lib"],
+)
